@@ -14,8 +14,6 @@ def main(page: ft.Page):
     page.bgcolor = T.BG
     page.padding = 0
     page.theme_mode = ft.ThemeMode.DARK
-    page.fonts = {}
-    page.theme = ft.Theme(font_family="Inter")
 
     init_db()
 
@@ -165,4 +163,11 @@ def main(page: ft.Page):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "5000"))
-    ft.app(target=main, view=None, port=port, host="0.0.0.0")
+    ft.app(
+        target=main,
+        view=None,
+        port=port,
+        host="0.0.0.0",
+        web_renderer=ft.WebRenderer.CANVAS_KIT,
+        route_url_strategy="hash",
+    )

@@ -4,6 +4,6 @@ version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.11"
 dependencies = [
-    "flet==0.24.1",
+    "flet==0.25.2",
     "sqlalchemy==2.0.36",
 ]
