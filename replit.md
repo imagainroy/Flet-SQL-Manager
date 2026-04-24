@@ -2,26 +2,40 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+Python inventory & sales management app built with Flet (UI) and SQLAlchemy (SQLite). The pnpm/TypeScript monorepo scaffolding is left in place but inactive.
 
 ## Stack
 
-- **Monorepo tool**: pnpm workspaces
-- **Node.js version**: 24
-- **Package manager**: pnpm
-- **TypeScript version**: 5.9
-- **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+- **UI**: Flet 0.24 (Python, Flutter-rendered)
+- **Database**: SQLite via SQLAlchemy 2.0 ORM
+- **Runtime**: Python 3.11
 
-## Key Commands
+## Project Structure
 
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- `pnpm --filter @workspace/api-server run dev` — run API server locally
+```
+inventory-app/
+├── main.py                   # App entry, sidebar shell, dashboard stats
+├── database/
+│   ├── db.py                 # SQLAlchemy engine, session, Base
+│   └── models.py             # Product, Sale, SaleItem ORM models
+├── services/
+│   ├── product_service.py    # CRUD + linear search + low stock
+│   └── sale_service.py       # Create/list/delete sale + binary search
+├── ui/
+│   ├── theme.py              # Colors and reusable styled controls
+│   ├── products_view.py      # Products screen
+│   └── sales_view.py         # Sales screen
+└── data/
+    └── inventory.db          # Auto-created SQLite database
+```
 
-See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+## How to Run
+
+The "Start application" workflow runs `python inventory-app/main.py` on port 5000 in web-server mode.
+
+## Features
+
+- Products: list, search (linear), add (with optional image upload stored as BLOB), edit, delete, low-stock chip
+- Sales: list, create with multiple items + customer name/contact/address, binary search by sale ID, delete (restores stock)
+- Auto inventory deduction on sale creation, restoration on sale deletion
+- Input validation, modular UI/services/database layers
